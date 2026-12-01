@@ -1,23 +1,38 @@
-# WP Motion
+<!-- readme-explicatif-fr -->
 
-Plugin WordPress **gratuit, GPL-2.0-or-later**. Transitions de pages type Webflow sur un vrai site multi-pages.
+# WP Motion · Relier deux pages par le mouvement
 
-Compatible WordPress **6.4–7.1** (Tested up to 7.1). Réglages : **Réglages → WP Motion**. Le toggle on/off reste dans la barre d’admin (parent, y compris toolbar persistante WP 7.1).
+Ajouter des transitions entre pages WordPress et définir des continuités visuelles pour certains éléments.
 
-- **View Transitions** pour changer d’URL (pas de SPA, pas de Barba)
-- **Motion 13.2.0 (MIT, bundlé)** pour leave / enter, stagger, parallax
-- Splitter de mots **GPL** (pas de Motion+)
-- Aucun code GSAP
+*Version documentée sur la branche `main`, révision `c8515212`.*
 
-Dépôt : [github.com/JLG-WOCFR-DEV/WP-Motion](https://github.com/JLG-WOCFR-DEV/WP-Motion)
+![Réglages de transitions de WP Motion sur WordPress.](docs/readme/01-apercu.webp)
 
-Le slug wordpress.org `wp-motion` appartient à un plugin de **migration** abandonné (2014). Ce projet n’a aucun lien. Publication .org éventuelle : slug distinct (`wp-motion-jlg`).
+*Réglages de transitions de WP Motion sur WordPress.* [Source](https://github.com/JLG-WOCFR-DEV/WP-Motion/blob/c85152123c9317356e91a617c1963b9a89d67657/wp-motion.php)
 
-## Tests locaux
+## L’idée centrale
 
-```bash
-composer install
-composer test
-```
+View Transitions apparie deux états par un nom partagé. Les tokens règlent le mouvement et les exclusions définissent les routes et cas où les transitions s’appliquent.
 
-Ou `./run-tests.sh WP-Motion`. Pas de GitHub Actions.
+## Suivre le code
+
+- [`wp-motion.php`](https://github.com/JLG-WOCFR-DEV/WP-Motion/blob/c85152123c9317356e91a617c1963b9a89d67657/wp-motion.php)
+- [`includes/class-view-transitions.php`](https://github.com/JLG-WOCFR-DEV/WP-Motion/blob/c85152123c9317356e91a617c1963b9a89d67657/includes/class-view-transitions.php)
+- [`includes/class-shared-elements.php`](https://github.com/JLG-WOCFR-DEV/WP-Motion/blob/c85152123c9317356e91a617c1963b9a89d67657/includes/class-shared-elements.php)
+- [`includes/class-exclusions.php`](https://github.com/JLG-WOCFR-DEV/WP-Motion/blob/c85152123c9317356e91a617c1963b9a89d67657/includes/class-exclusions.php)
+- [`includes/class-tokens.php`](https://github.com/JLG-WOCFR-DEV/WP-Motion/blob/c85152123c9317356e91a617c1963b9a89d67657/includes/class-tokens.php)
+
+## Stack technique
+
+WordPress, PHP, CSS View Transitions et Motion.
+
+## Essayer
+
+Sur un site de test, donner un nom de transition partagé à un élément de liste et sa fiche. Comparer la navigation normale et le parcours avec réduction du mouvement.
+
+Installer le dossier contenant `wp-motion.php` sous `wp-content/plugins`, puis activer l’extension dans WordPress.
+
+## Pour aller plus loin
+
+- [Guide d’origine](README-GUIDE.md)
+- [Tutoriel Nodevember de yapitw, modèle éditorial](https://github.com/yapitw/nodevember/blob/main/2026/day02-furniture-v3-corner/tutorial/README.md)
